@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>AnkitWorks Agency Website</title>
+    <meta
+      name="description"
+      data-default
+      content="AnkitWorks connects brands with the right creators through thoughtful influencer partnerships and strategic matchmaking. Where Brands Meet Influence."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AnkitWorks" />
+    <meta
+      property="og:title"
+      data-default
+      content="AnkitWorks — Influencer Marketing Agency"
+    />
+    <meta
+      property="og:description"
+      data-default
+      content="We connect brands with the right creators to turn collaborations into meaningful opportunities."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <noscript>
+      This site requires JavaScript. Please enable it to use the contact forms.
+    </noscript>
+    <!-- Hidden static forms so Netlify Forms detects the app's three forms -->
+    <div hidden>
+      <form name="brand-enquiry" data-netlify="true">
+        <input type="text" name="fullName" />
+        <input type="email" name="email" />
+        <input type="text" name="company" />
+        <input type="text" name="website" />
+        <input type="text" name="industry" />
+        <input type="text" name="objective" />
+        <input type="text" name="budget" />
+        <textarea name="message"></textarea>
+        <input type="hidden" name="labels.industry" />
+        <input type="hidden" name="labels.objective" />
+      </form>
+      <form name="creator-interest" data-netlify="true">
+        <input type="text" name="fullName" />
+        <input type="email" name="email" />
+        <input type="text" name="instagramUsername" />
+        <input type="text" name="instagramUrl" />
+        <input type="text" name="youtubeUrl" />
+        <input type="text" name="niche" />
+        <input type="text" name="country" />
+        <input type="text" name="followerRange" />
+        <textarea name="message"></textarea>
+        <input type="hidden" name="labels.followerRange" />
+      </form>
+      <form name="general-contact" data-netlify="true">
+        <input type="text" name="name" />
+        <input type="email" name="email" />
+        <input type="text" name="enquiryType" />
+        <input type="text" name="subject" />
+        <textarea name="message"></textarea>
+        <input type="hidden" name="labels.enquiryType" />
+      </form>
+    </div>
+  </body>
+</html>
