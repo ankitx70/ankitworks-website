@@ -1,49 +1,66 @@
+
 import { Reveal } from '@/components/Reveal';
 import { useSeo } from '@/lib/useSeo';
 
 const sections = [
   {
-    title: '1. Acceptance Of Terms',
-    body: 'By using this website you agree to these Terms of Service. If you do not agree, please do not use the site. DRAFT CONTENT: insert your registered business name and governing jurisdiction before publishing.',
+    title: '1. Acceptance of Terms',
+    body: 'Welcome to AnkitWorks. These Terms of Service govern your access to and use of the AnkitWorks website, including its information, enquiry forms and communication features. By accessing or using this website, you agree to these terms. If you do not agree, please discontinue using the website.',
   },
   {
     title: '2. About AnkitWorks',
-    body: 'AnkitWorks is an influencer marketing agency that connects brands with content creators. DRAFT CONTENT: insert registered entity details, if applicable, before publishing.',
+    body: 'AnkitWorks is an independently operated influencer marketing initiative based in India. It focuses on connecting brands with content creators and exploring potential influencer marketing collaborations. AnkitWorks is not currently registered as a company under the AnkitWorks name. Information on this website is provided to explain our services and invite enquiries.',
   },
   {
-    title: '3. No Guarantee Of Outcomes',
-    body: 'AnkitWorks does not guarantee specific campaign results, creator availability, collaborations, sponsorships or earnings. For creators, submitting the interest form does not create any commitment to work together. All collaborations are subject to separate, individually agreed terms.',
+    title: '3. Services and No Guarantee of Outcomes',
+    body: 'AnkitWorks may assist with creator discovery, influencer marketing strategy, brand-creator introductions, campaign coordination and related collaboration services. Submitting an enquiry or creator interest form does not guarantee acceptance, creator selection, campaign approval, a partnership, sponsorship, payment or any particular business result. All potential collaborations depend on suitability, availability and separate mutual agreement.',
   },
   {
-    title: '4. Form Submissions',
-    body: 'Information submitted through our forms is handled per our Privacy Policy. Please do not submit confidential business information through the forms; save that for agreed conversations.',
+    title: '4. Enquiries and Website Submissions',
+    body: 'You agree to provide accurate and reasonably complete information when using our enquiry forms or contacting us. Submitting a form is an expression of interest and does not automatically create a client relationship, agency appointment, partnership, employment relationship or binding commercial agreement. Please do not submit passwords, payment-card information, confidential documents or sensitive personal information through general enquiry forms. Information submitted through the website is handled according to our Privacy Policy.',
   },
   {
-    title: '5. Intellectual Property',
-    body: 'The content, design and branding of this website belong to AnkitWorks. Creator content referenced during collaborations remains owned by its creators unless agreed otherwise in writing. DRAFT CONTENT: have an IP lawyer review collaboration IP terms.',
+    title: '5. Separate Collaboration Agreements',
+    body: 'Any actual brand campaign, creator collaboration or paid agency engagement will be subject to separate terms agreed in writing by the relevant parties. Such terms may cover campaign scope, deliverables, timelines, fees, payment arrangements, content usage rights, approvals, cancellations, responsibilities and other applicable conditions. These website Terms of Service do not replace or automatically form part of a separate campaign or creator agreement. Any binding commercial arrangement will proceed only through a separate written agreement entered into by parties legally competent to do so and with any legally required authorization or involvement.',
   },
   {
-    title: '6. Acceptable Use',
-    body: 'You agree not to misuse this website: no attempts to disrupt the service, submit false information, or use content from the site without permission.',
+    title: '6. Intellectual Property',
+    body: 'Unless otherwise stated, the original website design, written content, branding, graphics and other materials published on this website are owned by or used with permission by AnkitWorks. You may view and use this website for personal or legitimate business enquiry purposes. You may not reproduce, distribute, commercially exploit or modify website materials without prior permission. Content created by individual creators remains subject to the rights of those creators and any separate written collaboration agreement.',
   },
   {
-    title: '7. Third-Party Links And Services',
-    body: 'This website may reference third-party services (such as our hosting provider\u2019s form service). We are not responsible for those services\u2019 own terms and policies.',
+    title: '7. Acceptable Use',
+    body: 'You agree to use this website lawfully and responsibly. You must not knowingly submit false or misleading information, interfere with website functionality, attempt unauthorized access, introduce malicious code, misuse enquiry forms or use website content in a way that infringes another person’s rights or violates applicable law.',
   },
   {
-    title: '8. Limitation Of Liability',
-    body: 'To the extent permitted by law, AnkitWorks is not liable for indirect or consequential losses arising from use of this website. DRAFT CONTENT: have this limitation reviewed for your jurisdiction.',
+    title: '8. Third-Party Websites and Services',
+    body: 'This website may contain links to third-party platforms and services, including Instagram and Netlify-supported services. These platforms operate independently and are governed by their own terms, privacy policies and practices. AnkitWorks does not control and is not responsible for the availability, content, security or policies of external websites.',
   },
   {
-    title: '9. Changes To These Terms',
-    body: 'We may update these terms as the business evolves. The current version will always be published on this page.',
+    title: '9. Website Availability and Disclaimer',
+    body: 'We aim to keep the website accessible and its information reasonably accurate. However, we do not guarantee uninterrupted availability, error-free operation or that all website information will always be complete or current. Website content is provided for general informational purposes and should not be treated as a guarantee, professional advice or a promise of campaign performance.',
+  },
+  {
+    title: '10. Limitation of Liability',
+    body: 'To the maximum extent permitted under applicable law, AnkitWorks will not be responsible for indirect or consequential losses arising solely from the use of this informational website or temporary inability to access it. Nothing in these terms excludes or limits liability or rights that cannot legally be excluded or limited under applicable law.',
+  },
+  {
+    title: '11. Changes to These Terms',
+    body: 'We may revise these Terms of Service when our website, services or applicable legal requirements change. Updated terms will be published on this page. Continued use of the website after an update constitutes acceptance of the revised terms to the extent permitted by applicable law.',
+  },
+  {
+    title: '12. Governing Law and Jurisdiction',
+    body: 'These Terms of Service are governed by the laws of India. Any dispute arising from the use of this website will be subject to the jurisdiction of courts competent under applicable Indian law. Nothing in this section is intended to restrict any rights or remedies that cannot legally be restricted.',
+  },
+  {
+    title: '13. Contact',
+    body: 'If you have questions regarding these Terms of Service, you can contact AnkitWorks at hello@ankitworks.in or through the official Instagram profile at instagram.com/ankitworks.media.',
   },
 ];
 
 export default function Terms() {
   useSeo({
     title: 'Terms of Service — AnkitWorks',
-    description: 'Terms of Service for the AnkitWorks website and enquiry forms.',
+    description: 'Terms governing the use of the AnkitWorks website, enquiry forms and influencer marketing information.',
     path: '/terms',
   });
 
@@ -56,10 +73,6 @@ export default function Terms() {
         <h1 className="mt-4 font-display text-4xl font-bold tracking-tightest text-paper sm:text-5xl">
           Terms of Service
         </h1>
-        <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm leading-relaxed text-amber-200">
-          Draft version for review. Sections marked &ldquo;DRAFT CONTENT&rdquo; need
-          business-specific details and legal review before publishing.
-        </p>
       </Reveal>
       <div className="mt-12 flex flex-col gap-10">
         {sections.map((s, i) => (
