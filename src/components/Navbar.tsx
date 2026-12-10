@@ -47,8 +47,15 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-        <Link to="/" className="font-display text-xl font-bold tracking-tight text-paper">
-          Ankit<span className="text-lime">Works</span>
+        <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-paper">
+          <img
+            src="/ankitworks-logo.png"
+            alt=""
+            className="h-5 w-5 shrink-0 object-contain"
+          />
+          <span>
+            Ankit<span className="text-lime">Works</span>
+          </span>
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
