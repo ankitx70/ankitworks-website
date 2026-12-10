@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail } from 'lucide-react';
-import { CONTACT_EMAIL, INSTAGRAM_URL } from '@/lib/contactInfo';
+import { INFO_EMAIL, INSTAGRAM_URL } from '@/lib/contactInfo';
 
 const exploreLinks = [
   { label: 'Home', to: '/' },
