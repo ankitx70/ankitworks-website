@@ -43,7 +43,7 @@ export function Footer() {
                 className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-lime"
               >
                 <Mail className="h-4 w-4" />
-                {CONTACT_EMAIL}
+                {INFO_EMAIL}
               </a>
               <a
                 href={INSTAGRAM_URL}
