@@ -39,7 +39,7 @@ export function Footer() {
             </p>
             <div className="mt-6 flex flex-col items-start gap-3">
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
+                href={`mailto:${INFO_EMAIL}`}
                 className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-lime"
               >
                 <Mail className="h-4 w-4" />
