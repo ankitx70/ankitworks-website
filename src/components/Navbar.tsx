@@ -51,7 +51,7 @@ export function Navbar() {
           <img
             src="/ankitworks-logo.png"
             alt=""
-            className="h-5 w-5 shrink-0 object-contain"
+            className="h-11 w-11 shrink-0 object-contain"
           />
           <span>
             Ankit<span className="text-lime">Works</span>
