@@ -3,7 +3,7 @@ import { Reveal } from '@/components/Reveal';
 import { SectionHeading } from '@/components/SectionHeading';
 import { BrandEnquiryForm } from '@/components/forms/BrandEnquiryForm';
 import { useSeo } from '@/lib/useSeo';
-import { CONTACT_EMAIL } from '@/lib/contactInfo';
+import { COLLABORATIONS_EMAIL } from '@/lib/contactInfo';
 
 const whyInfluencer = [
   'Audiences trust creators more than traditional advertising.',
@@ -162,16 +162,16 @@ export default function Brands() {
                   Skip the form and reach us at
                 </p>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={`mailto:${COLLABORATIONS_EMAIL}`}
                   className="mt-1 inline-flex items-center gap-1.5 font-display text-sm font-semibold text-lime underline-offset-4 hover:underline"
                 >
-                  {CONTACT_EMAIL}
+                  {COLLABORATIONS_EMAIL}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`mailto:${COLLABORATIONS_EMAIL}`}
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lime px-6 py-3 font-display text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-8px_rgba(199,255,94,0.45)]"
             >
               Email Us
