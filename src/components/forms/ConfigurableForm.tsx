@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { netlifySubmit, validateEmail } from '@/lib/formSubmit';
+import { workerSubmit, validateEmail } from '@/lib/formSubmit';
 
 export interface FieldConfig {
   name: string;
@@ -94,7 +94,7 @@ export function ConfigurableForm({
         delete payload[f.name];
       }
     });
-    const result = await netlifySubmit(payload);
+    const result = await workerSubmit(payload);
     if (result.ok) {
       setStatus('success');
     } else {
@@ -135,10 +135,8 @@ export function ConfigurableForm({
       name={formName}
       onSubmit={handleSubmit}
       noValidate
-      data-netlify="true"
       className="grid gap-5 sm:grid-cols-2"
     >
-      <input type="hidden" name="form-name" value={formName} />
       {fields.map((field) => {
         const isOptional = field.optional === true;
         const id = `${formName}-${field.name}`;
@@ -235,8 +233,7 @@ export function ConfigurableForm({
           )}
         </button>
         <p className="mt-4 text-xs leading-relaxed text-muted">
-          Required fields are marked with an asterisk. Submissions are delivered through
-          Netlify Forms once the site is deployed.
+          Required fields are marked with an asterisk. Your submission is securely sent to our inbox.
         </p>
       </div>
     </form>
