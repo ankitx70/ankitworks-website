@@ -7,24 +7,29 @@ export type SubmitHandler = (
   values: Record<string, string>
 ) => Promise<SubmissionResult>;
 
-// Posts to the current site so Netlify Forms can pick up submissions
-// when the site is deployed. Swap this for another form service later;
-// every form accepts its own handler.
-export const netlifySubmit: SubmitHandler = async (values) => {
+// Send submissions to the Cloudflare Worker, which validates and stores them in D1.
+export const workerSubmit: SubmitHandler = async (values) => {
   try {
-    const body = new URLSearchParams({ 'form-name': values.__formName, ...values });
-    body.delete('__formName');
-    const res = await fetch('/', {
+    const res = await fetch('/api/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(values),
     });
-    if (!res.ok) {
+
+    let data: SubmissionResult = { ok: false };
+    try {
+      data = (await res.json()) as SubmissionResult;
+    } catch {
+      // Keep the generic error below if the server did not return JSON.
+    }
+
+    if (!res.ok || !data.ok) {
       return {
         ok: false,
-        message: 'Something went wrong while sending your message. Please try again.',
+        message: data.message ?? 'Something went wrong while sending your message. Please try again.',
       };
     }
+
     return { ok: true };
   } catch {
     return {
@@ -35,5 +40,5 @@ export const netlifySubmit: SubmitHandler = async (values) => {
 };
 
 export function validateEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim());
 }
