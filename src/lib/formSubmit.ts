@@ -40,5 +40,5 @@ export const workerSubmit: SubmitHandler = async (values) => {
 };
 
 export function validateEmail(email: string): boolean {
-  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim());
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
