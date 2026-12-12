@@ -116,9 +116,13 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/api/admin/login" && request.method === "POST") {
     if (!sameOrigin(request)) return json({message:"Request could not be verified."},403);
     let body: {password?:string}; try { body=await request.json() as {password?:string}; } catch { return json({message:"Invalid request."},400); }
-    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
-      return json({message:"Server configuration error: Admin secrets are missing."},500);
-      }
+    const missingSecrets = [
+      !env.ADMIN_PASSWORD ? "ADMIN_PASSWORD" : null,
+      !env.SESSION_SECRET ? "SESSION_SECRET" : null
+    ].filter(Boolean);
+    if (missingSecrets.length) {
+      return json({message:"Server configuration error: Missing secret binding(s): " + missingSecrets.join(", ") + "."},500);
+    }
 
     if (!safeEqual(body.password || "", env.ADMIN_PASSWORD)) {
       return json({message:"Incorrect password."},401);
