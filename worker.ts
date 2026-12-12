@@ -115,7 +115,13 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/api/admin/login" && request.method === "POST") {
     if (!sameOrigin(request)) return json({message:"Request could not be verified."},403);
     let body: {password?:string}; try { body=await request.json() as {password?:string}; } catch { return json({message:"Invalid request."},400); }
-    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET || !safeEqual(body.password || "",env.ADMIN_PASSWORD)) return json({message:"Incorrect password."},401);
+    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
+      return json({message:"Server configuration error: Admin secrets are missing."},500);
+      }
+
+    if (!safeEqual(body.password || "", env.ADMIN_PASSWORD)) {
+      return json({message:"Incorrect password."},401);
+      }
     const token = await makeSession(env);
     return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":`aw_admin=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`}});
   }
