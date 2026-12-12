@@ -1,8 +1,8 @@
 interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
-  ADMIN_PASSWORD: "Ankit";
-  SESSION_SECRET: "MIMsMJ7Eog0nqtSPjN5cHjbxtq7NAoyl/OpF89hnJAI=";
+  ADMIN_PASSWORD: string;
+  SESSION_SECRET: string;
 }
 interface FormSpec { required: string[]; optional: string[]; labels: string[]; }
 const FORM_SPECS: Record<string, FormSpec> = {
